@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Contact {
+  id          Int      @id @default(autoincrement())
+  nom         String
+  entreprise  String?
+  telephone   String
+  email       String
+  service     String?
+  message     String
+  lu          Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Devis {
+  id          Int      @id @default(autoincrement())
+  nom         String
+  entreprise  String?
+  telephone   String
+  email       String
+  service     String
+  details     String?
+  statut      String   @default("en_attente")
+  createdAt   DateTime @default(now())
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  titre       String
+  description String
+  icone       String?
+  image       String?
+  ordre       Int      @default(0)
+  actif       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Realisation {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String?
+  categorie   String
+  localisation String?
+  image       String?
+  annee       Int?
+  client      String?
+  actif       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Article {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  titre       String
+  resume      String
+  contenu     String
+  image       String?
+  categorie   String?
+  auteur      String   @default("Équipe RST")
+  publie      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Formation {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String
+  duree       String?
+  niveau      String?
+  image       String?
+  actif       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Testimonial {
+  id          Int      @id @default(autoincrement())
+  nom         String
+  entreprise  String?
+  poste       String?
+  commentaire String
+  note        Int      @default(5)
+  photo       String?
+  actif       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
