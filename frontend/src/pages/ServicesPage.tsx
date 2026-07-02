@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   Flame, Droplets, Shield, Camera, KeyRound, AlertTriangle,
-  Zap, Container, Cylinder, GraduationCap, ChevronRight, ArrowUpRight
+  Zap, Container, Cylinder, ChevronRight, ArrowUpRight
 } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 

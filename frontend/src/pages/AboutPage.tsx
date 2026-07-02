@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle2, Award, Users, Clock, Target, Eye, Heart,
-  ShieldCheck, Wrench, Settings2, Zap, ChevronRight, Building2
+  Award, Users, Target, Eye, Heart,
+  ShieldCheck, Wrench, Settings2, ChevronRight, Building2
 } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 import StatsSection from '../components/sections/StatsSection';

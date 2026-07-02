@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   Shield, Camera, KeyRound, Zap, CheckCircle2, ArrowRight,
-  Flame, Clock, Star, ChevronRight, Users, Award, Wrench, Phone
+  Flame, Clock, Star, ChevronRight, Users, Award, Phone
 } from 'lucide-react';
 import ServicesSection from '../components/sections/ServicesSection';
 import StatsSection from '../components/sections/StatsSection';

@@ -1,6 +1,4 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2, ChevronRight, MessageSquare } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
 import { apiFetch } from '../lib/utils';
 import PageHero from '../components/ui/PageHero';

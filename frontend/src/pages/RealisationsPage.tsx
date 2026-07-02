@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Building2, ChevronRight, Eye } from 'lucide-react';
+import { MapPin, Building2, Eye } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 
 const CATEGORIES = [

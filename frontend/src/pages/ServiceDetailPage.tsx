@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle2, ChevronRight, Phone, ArrowLeft } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Phone } from 'lucide-react';
 import { ALL_SERVICES } from './ServicesPage';
 import PageHero from '../components/ui/PageHero';
 
