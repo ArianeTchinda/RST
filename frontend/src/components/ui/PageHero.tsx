@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ChevronRight, type LucideIcon } from 'lucide-react';
+import { Link } from "@tanstack/react-router";
+import { ChevronRight, type LucideIcon } from "lucide-react";
+import heroBg from "@/assets/hero-fire-safety.jpg";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -14,136 +14,111 @@ interface PageHeroProps {
   ctaSecondary?: { label: string; path: string };
 }
 
-export default function PageHero({
-  eyebrow, title, titleAccent, description,
-  image, icon: Icon, breadcrumbs, cta, ctaSecondary
+export function PageHero({
+  eyebrow,
+  title,
+  titleAccent,
+  description,
+  image,
+  icon: Icon,
+  breadcrumbs,
+  cta,
+  ctaSecondary,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#0A0F1A] min-h-[420px] flex items-end">
-      {/* Background image (if provided) */}
-      {image && (
-        <div className="absolute inset-0">
-          <img src={image} alt="" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0F1A] via-[#0A0F1A]/95 to-[#0A0F1A]/70" />
-        </div>
-      )}
+    <section className="relative overflow-hidden min-h-[420px] flex items-end">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img
+          src={image || heroBg}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+        {/* Navy/Red gradient overlay matching the new style */}
+        <div className="absolute inset-0 bg-brand-navy/60" />
+        <div className="absolute inset-0 bg-gradient-hero" />
+      </div>
 
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      {/* Red glow */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-red-600/10 blur-[100px] pointer-events-none" />
-      <div className="absolute top-0 left-1/4 w-[300px] h-[300px] rounded-full bg-red-800/8 blur-[80px] pointer-events-none" />
-
-      {/* Bottom red accent line */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-50" />
-
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 w-full pt-32 pb-14">
+      <div className="container-wide relative z-10 w-full pt-32 pb-14">
         {/* Breadcrumbs */}
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <motion.nav
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05 }}
-            className="flex items-center gap-2 text-sm mb-6"
-          >
-            <Link to="/" className="text-white/40 hover:text-white transition-colors">Accueil</Link>
+          <nav className="flex items-center gap-2 text-sm mb-6 animate-fade-up">
+            <Link to="/" className="text-white/60 hover:text-white transition-colors">
+              Accueil
+            </Link>
             {breadcrumbs.map((b, i) => (
               <span key={i} className="flex items-center gap-2">
-                <ChevronRight className="w-3 h-3 text-white/20" />
+                <ChevronRight className="w-3 h-3 text-white/40" />
                 {i === breadcrumbs.length - 1 ? (
-                  <span className="text-red-400 font-semibold">{b.label}</span>
+                  <span className="font-semibold text-brand-red">{b.label}</span>
                 ) : (
-                  <Link to={b.path} className="text-white/40 hover:text-white transition-colors">{b.label}</Link>
+                  <Link
+                    to={b.path}
+                    className="text-white/60 hover:text-white transition-colors"
+                  >
+                    {b.label}
+                  </Link>
                 )}
               </span>
             ))}
-          </motion.nav>
+          </nav>
         )}
 
         <div className="flex items-end justify-between gap-12">
           <div className="max-w-2xl">
             {/* Eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/25 mb-5"
-            >
-              {Icon && <Icon className="w-3.5 h-3.5 text-red-400" />}
-              <span className="text-red-300 text-[0.72rem] font-bold tracking-[0.14em] uppercase">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur mb-5 animate-fade-up" style={{ animationDelay: "100ms" }}>
+              {Icon && <Icon className="w-3.5 h-3.5 text-brand-red" />}
+              <span className="text-[0.72rem] font-bold tracking-[0.14em] uppercase text-white/90">
                 {eyebrow}
               </span>
-            </motion.div>
+            </div>
 
             {/* Title */}
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-              className="text-4xl md:text-5xl lg:text-[3.2rem] font-display font-black text-white leading-[1.1] tracking-tight mb-5"
-            >
+            <h1 className="text-4xl md:text-5xl lg:text-[3.2rem] font-display font-extrabold text-white leading-[1.1] tracking-tight mb-5 animate-fade-up" style={{ animationDelay: "150ms" }}>
               {title}
               {titleAccent && (
                 <>
-                  {' '}
-                  <span className="bg-gradient-to-r from-red-400 to-red-300 bg-clip-text text-transparent">
-                    {titleAccent}
-                  </span>
+                  {" "}
+                  <span className="text-gradient-red">{titleAccent}</span>
                 </>
               )}
-            </motion.h1>
+            </h1>
 
             {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-white/55 text-lg leading-relaxed mb-7 max-w-xl"
-            >
+            <p className="text-white/70 text-lg leading-relaxed mb-7 max-w-xl animate-fade-up" style={{ animationDelay: "200ms" }}>
               {description}
-            </motion.p>
+            </p>
 
             {/* CTAs */}
             {(cta || ctaSecondary) && (
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25 }}
-                className="flex flex-wrap gap-4"
-              >
+              <div className="flex flex-wrap gap-4 animate-fade-up" style={{ animationDelay: "250ms" }}>
                 {cta && (
-                  <Link to={cta.path} className="btn-primary">
+                  <Link
+                    to={cta.path}
+                    className="inline-flex items-center gap-2 rounded-md bg-gradient-red px-6 py-3 text-sm font-semibold text-white shadow-red transition-transform hover:scale-[1.03]"
+                  >
                     {cta.label}
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="h-4 w-4" />
                   </Link>
                 )}
                 {ctaSecondary && (
-                  <Link to={ctaSecondary.path} className="btn-outline-white">
+                  <Link
+                    to={ctaSecondary.path}
+                    className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/5 backdrop-blur px-6 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+                  >
                     {ctaSecondary.label}
                   </Link>
                 )}
-              </motion.div>
+              </div>
             )}
           </div>
 
           {/* Optional icon */}
           {Icon && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 }}
-              className="hidden lg:flex items-center justify-center w-28 h-28 rounded-3xl bg-red-500/10 border border-red-500/20 shrink-0"
-            >
-              <Icon className="w-14 h-14 text-red-400/60" />
-            </motion.div>
+            <div className="hidden lg:grid items-center justify-center w-28 h-28 rounded-2xl shrink-0 bg-white/10 backdrop-blur-md border border-white/15 animate-fade-up" style={{ animationDelay: "300ms" }}>
+              <Icon className="w-12 h-12 text-brand-red" />
+            </div>
           )}
         </div>
       </div>

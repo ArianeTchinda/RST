@@ -1,238 +1,75 @@
-import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ChevronRight, ArrowUp } from 'lucide-react';
-import { FaFacebook, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
+import { Flame, MapPin, Phone, Mail, Clock, Facebook, Linkedin, Instagram } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { NAV } from "../../lib/constants";
 
-const COLS = [
-  {
-    title: 'Sécurité Incendie',
-    links: [
-      { label: 'Détection incendie', path: '/services/securite-incendie' },
-      { label: 'Extinction automatique', path: '/services/extinction-automatique' },
-      { label: 'Extincteurs & RIA', path: '/services/extincteurs-ria' },
-      { label: 'Formations incendie', path: '/formations' },
-    ],
-  },
-  {
-    title: 'Sécurité Électronique',
-    links: [
-      { label: 'Vidéosurveillance CCTV', path: '/services/videosurveillance' },
-      { label: "Contrôle d'accès", path: '/services/controle-acces' },
-      { label: 'Anti-intrusion', path: '/services/anti-intrusion' },
-      { label: 'Électricité', path: '/services/electricite' },
-    ],
-  },
-  {
-    title: 'Entreprise',
-    links: [
-      { label: 'À propos de RST', path: '/a-propos' },
-      { label: 'Nos réalisations', path: '/realisations' },
-      { label: 'Blog & actualités', path: '/blog' },
-      { label: 'Contactez-nous', path: '/contact' },
-    ],
-  },
-];
-
-export default function Footer() {
-  const year = new Date().getFullYear();
-
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
+export function Footer() {
   return (
-    <footer style={{
-      background: '#0F172A',
-      borderTop: '1px solid rgba(255,255,255,0.04)',
-      position: 'relative',
-    }}>
-      {/* Red top line */}
-      <div style={{
-        height: 3,
-        background: 'linear-gradient(90deg, transparent, #CC1E1E 30%, #CC1E1E 70%, transparent)',
-      }} />
-
-      <div className="container" style={{ paddingTop: '4rem', paddingBottom: '2rem' }}>
-
-        {/* ── Top row */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '280px 1fr',
-          gap: '4rem',
-          marginBottom: '3.5rem',
-        }}
-          className="footer-grid"
-        >
-          {/* Brand col */}
-          <div>
-            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: '1.25rem' }}>
-              <div style={{
-                width: 46, height: 46, borderRadius: 10, overflow: 'hidden',
-                background: '#fff', boxShadow: '0 2px 12px rgba(0,0,0,0.4)', flexShrink: 0,
-              }}>
-                <img src="/images/logo.jpg" alt="RST" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <div>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, color: '#fff', fontSize: '1.1rem', lineHeight: 1 }}>
-                  <span style={{ color: '#E53E3E' }}>REA</span> Système
-                </div>
-                <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', marginTop: 3 }}>
-                  Technology · Yaoundé
-                </div>
-              </div>
-            </Link>
-
-            <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.83rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>
-              Cabinet expert en prévention des risques, sécurité incendie et protection électronique au Cameroun depuis 2010.
-            </p>
-
-            {/* Socials */}
-            <div style={{ display: 'flex', gap: 10, marginBottom: '1.5rem' }}>
-              {[
-                { icon: FaLinkedin, href: '#', label: 'LinkedIn' },
-                { icon: FaFacebook, href: '#', label: 'Facebook' },
-                { icon: FaWhatsapp, href: 'https://wa.me/237699743283', label: 'WhatsApp' },
-              ].map((s, i) => (
-                <a
-                  key={i}
-                  href={s.href}
-                  aria-label={s.label}
-                  style={{
-                    width: 36, height: 36, borderRadius: 8,
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'rgba(255,255,255,0.5)',
-                    fontSize: '0.9rem',
-                    transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background = 'rgba(204,30,30,0.2)';
-                    e.currentTarget.style.borderColor = 'rgba(204,30,30,0.4)';
-                    e.currentTarget.style.color = '#FC8181';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                    e.currentTarget.style.color = 'rgba(255,255,255,0.5)';
-                  }}
-                >
-                  <s.icon />
-                </a>
-              ))}
-            </div>
-
-            {/* Contact quick */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {[
-                { icon: Phone, text: '+237 699 74 32 83', href: 'tel:+237699743283' },
-                { icon: Mail, text: 'contact@rst-cameroun.com', href: 'mailto:contact@rst-cameroun.com' },
-                { icon: MapPin, text: 'Yaoundé, Cameroun', href: '#' },
-              ].map((c, i) => (
-                <a
-                  key={i} href={c.href}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 8,
-                    color: 'rgba(255,255,255,0.45)', fontSize: '0.8rem',
-                    transition: 'color 0.2s',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#FC8181'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.45)'}
-                >
-                  <c.icon style={{ width: 13, height: 13, color: '#CC1E1E', flexShrink: 0 }} />
-                  {c.text}
-                </a>
-              ))}
+    <footer className="bg-brand-navy text-white pt-20 pb-8">
+      <div className="container-wide grid gap-12 lg:grid-cols-4">
+        <div className="lg:col-span-1">
+          <div className="flex items-center group">
+            <div className="bg-white p-2.5 rounded-xl inline-flex shadow-sm">
+              <img src="/images/logo.jpg" alt="RST Logo" className="h-16 w-auto object-contain" />
             </div>
           </div>
-
-          {/* Nav cols */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }} className="footer-nav">
-            {COLS.map(col => (
-              <div key={col.title}>
-                <h4 style={{
-                  color: '#fff', fontFamily: 'var(--font-display)',
-                  fontWeight: 700, fontSize: '0.85rem',
-                  textTransform: 'uppercase', letterSpacing: '0.08em',
-                  marginBottom: '1rem',
-                }}>
-                  {col.title}
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {col.links.map(l => (
-                    <li key={l.label}>
-                      <Link
-                        to={l.path}
-                        style={{
-                          display: 'flex', alignItems: 'center', gap: 6,
-                          color: 'rgba(255,255,255,0.4)', fontSize: '0.82rem',
-                          transition: 'color 0.2s',
-                        }}
-                        onMouseEnter={e => e.currentTarget.style.color = '#FC8181'}
-                        onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.4)'}
-                      >
-                        <ChevronRight style={{ width: 12, height: 12, flexShrink: 0 }} />
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <p className="mt-5 text-sm text-white/70 leading-relaxed">
+            Cabinet d'étude spécialisé dans la prévention des catastrophes, la sécurité incendie et électronique au Cameroun.
+          </p>
+          <div className="mt-6 flex gap-3">
+            {[Facebook, Linkedin, Instagram].map((I, i) => (
+              <a key={i} href="#" className="grid h-9 w-9 place-items-center rounded-md border border-white/15 hover:bg-brand-red hover:border-brand-red transition-colors">
+                <I className="h-4 w-4" />
+              </a>
             ))}
           </div>
         </div>
 
-        {/* Partners */}
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
-          padding: '1.5rem 0',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          gap: '4rem', flexWrap: 'wrap',
-          marginBottom: '1.5rem',
-        }}>
-          <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            Partenaires & Clients
-          </span>
-          <img src="/images/partenaire-adc.png" alt="ADC" style={{ height: 32, objectFit: 'contain', opacity: 0.35, filter: 'grayscale(1)' }} />
-          <img src="/images/partenaire-ird.png" alt="IRD" style={{ height: 32, objectFit: 'contain', opacity: 0.35, filter: 'grayscale(1)' }} />
-        </div>
-
-        {/* Bottom bar */}
-        <div style={{
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          flexWrap: 'wrap', gap: '1rem',
-        }}>
-          <p style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.75rem' }}>
-            © {year} REA Système Technology. Tous droits réservés.
-          </p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <Link to="/mentions-legales" style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.75rem', transition: 'color 0.2s' }}>Mentions légales</Link>
-            <Link to="/confidentialite" style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.75rem', transition: 'color 0.2s' }}>Confidentialité</Link>
-            <button
-              onClick={scrollTop}
-              style={{
-                width: 34, height: 34, borderRadius: 8,
-                background: 'rgba(204,30,30,0.2)', border: '1px solid rgba(204,30,30,0.3)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: '#E53E3E', cursor: 'pointer', transition: 'all 0.2s',
-              }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(204,30,30,0.35)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'rgba(204,30,30,0.2)'}
-              aria-label="Retour en haut"
-            >
-              <ArrowUp style={{ width: 14, height: 14 }} />
-            </button>
-          </div>
+        <FooterCol title="Navigation" links={NAV.map((n) => ({ label: n.label, href: n.href }))} />
+        <FooterCol
+          title="Services"
+          links={[
+            { label: "Sécurité incendie", href: "/services/securite-incendie" },
+            { label: "Extinction automatique", href: "/services/extinction-automatique" },
+            { label: "Vidéosurveillance", href: "/services/videosurveillance" },
+            { label: "Contrôle d'accès", href: "/services/controle-acces" },
+            { label: "Électricité", href: "/services/electricite" },
+            { label: "Formation", href: "/formations" },
+          ]}
+        />
+        <div>
+          <h4 className="font-display font-bold text-sm uppercase tracking-wider">Contact</h4>
+          <ul className="mt-5 space-y-3 text-sm text-white/70">
+            <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> Yaoundé – Cameroun</li>
+            <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> +237 699 74 32 83</li>
+            <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> +237 686 67 74 86</li>
+            <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> contact@rst-cameroun.com</li>
+            <li className="flex items-start gap-3"><Clock className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> Lun-Sam · 08h-18h</li>
+          </ul>
         </div>
       </div>
 
-      <style>{`
-        @media (max-width: 900px) {
-          .footer-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
-          .footer-nav { grid-template-columns: 1fr 1fr !important; }
-        }
-        @media (max-width: 600px) {
-          .footer-nav { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
+      <div className="container-wide mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/50">
+        <div>© {new Date().getFullYear()} REA Système Technology. Tous droits réservés.</div>
+        <div className="flex gap-5">
+          <a href="#" className="hover:text-white">Mentions légales</a>
+          <a href="#" className="hover:text-white">Confidentialité</a>
+        </div>
+      </div>
     </footer>
+  );
+}
+
+function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <div>
+      <h4 className="font-display font-bold text-sm uppercase tracking-wider">{title}</h4>
+      <ul className="mt-5 space-y-2.5">
+        {links.map((l) => (
+          <li key={l.label}>
+            <Link to={l.href} className="text-sm text-white/70 hover:text-brand-red transition-colors">{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
