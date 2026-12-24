@@ -27,9 +27,9 @@ for (const [src, dst] of copies) {
   const dstPath = path.join(DST, dst);
   try {
     fs.copyFileSync(srcPath, dstPath);
-    console.log(`✅ Copied: ${dst}`);
+    console.log(` Copied: ${dst}`);
   } catch (e) {
-    console.error(`❌ Failed: ${dst} — ${e.message}`);
+    console.error(`Failed: ${dst} — ${e.message}`);
   }
 }
 console.log('Done!');
