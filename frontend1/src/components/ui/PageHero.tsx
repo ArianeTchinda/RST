@@ -8,6 +8,7 @@ interface PageHeroProps {
   titleAccent?: string;
   description: string;
   image?: string;
+  imagePosition?: string;
   icon?: LucideIcon;
   breadcrumbs?: { label: string; path: string }[];
   cta?: { label: string; path: string };
@@ -20,6 +21,7 @@ export function PageHero({
   titleAccent,
   description,
   image,
+  imagePosition = "object-center",
   icon: Icon,
   breadcrumbs,
   cta,
@@ -32,7 +34,7 @@ export function PageHero({
         <img
           src={image || RST_MEDIA.heroMain}
           alt=""
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover ${imagePosition}`}
         />
         {/* Navy/Red gradient overlay matching the new style */}
         <div className="absolute inset-0 bg-brand-navy/60" />

@@ -31,8 +31,11 @@ export function Navbar() {
     >
       <div className="container-wide flex h-20 items-center justify-between py-2">
         <Link to="/" className="flex items-center group">
-          <div className="bg-white p-1.5 sm:p-2 rounded-xl inline-flex shadow-sm transition-all duration-300">
-            <img src="/images/logo.jpg" alt="RST Logo" className="h-10 sm:h-10 w-auto object-contain" />
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-red font-display text-sm font-black text-white shadow-red">RST</span>
+            <span className={`hidden sm:block text-xs font-bold leading-tight ${scrolled ? "text-white" : "text-brand-navy"}`}>
+              REA Système<br />Technology
+            </span>
           </div>
         </Link>
 
@@ -118,7 +121,8 @@ export function Navbar() {
         <div className="lg:hidden fixed inset-0 z-50 bg-white/98 backdrop-blur-xl animate-fade-in-slow">
           <div className="container-wide flex h-20 items-center justify-between py-2 border-b border-border">
             <div className="flex items-center gap-2.5">
-              <img src="/images/logo.jpg" alt="RST Logo" className="h-12 w-auto object-contain mix-blend-multiply" />
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-red font-display text-sm font-black text-white shadow-red">RST</span>
+              <span className="text-xs font-bold leading-tight text-brand-navy">REA Système<br />Technology</span>
             </div>
             <button onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-md text-brand-navy hover:bg-brand-red/10">
               <X className="h-6 w-6" />

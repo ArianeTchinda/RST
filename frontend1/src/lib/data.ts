@@ -65,7 +65,7 @@ export const ALL_SERVICES = [
     prestations: ['Centrales d\'alarme filaires/radio', 'Détecteurs de mouvement PIR', 'Détecteurs d\'ouverture', 'Protection périmétrique extérieure', 'Sirènes intérieures/extérieures', 'Télésurveillance 24/7'],
     icone: AlertTriangle,
     image: RST_MEDIA.serviceIntrusion,
-    imagePosition: 'object-center',
+    imagePosition: 'object-[center_40%]',
     categorie: 'electronique',
   },
   {

@@ -44,7 +44,7 @@ const SERVICES = [
   { icon: Flame, slug: "extincteurs-ria", image: RST_MEDIA.riaInstalled, pos: "object-center", title: "Extincteurs & RIA", desc: "Installation, vérification réglementaire et maintenance des extincteurs et RIA." },
   { icon: Cctv, slug: "videosurveillance", image: RST_MEDIA.cctvMonitoring, pos: "object-center", title: "Vidéosurveillance", desc: "Caméras IP haute définition, surveillance intelligente et enregistrement sécurisé." },
   { icon: KeyRound, slug: "controle-acces", image: RST_MEDIA.accessBiometric, pos: "object-center", title: "Contrôle d'accès", desc: "Badges, biométrie, reconnaissance faciale et gestion centralisée." },
-  { icon: Shield, slug: "anti-intrusion", image: RST_MEDIA.serviceIntrusion, pos: "object-center", title: "Anti-intrusion", desc: "Alarmes périmétriques et protection volumétrique 24/7." },
+  { icon: Shield, slug: "anti-intrusion", image: RST_MEDIA.serviceIntrusion, pos: "object-[center_40%]", title: "Anti-intrusion", desc: "Alarmes périmétriques et protection volumétrique 24/7." },
   { icon: Zap, slug: "electricite", image: RST_MEDIA.serviceElectric, pos: "object-center", title: "Électricité", desc: "Courant fort et courant faible, tableaux, câblage structuré." },
   { icon: Droplets, slug: "cuves-industrielles", image: RST_MEDIA.cuvesBlueTank, pos: "object-center", title: "Cuves industrielles", desc: "Barémage, curage et certification des cuves de stockage." },
   { icon: Wind, slug: "bouteilles-gaz", image: RST_MEDIA.gazArgonite, pos: "object-center", title: "Bouteilles de gaz", desc: "Réépreuve réglementaire et contrôle de conformité." },
@@ -117,10 +117,10 @@ function useCountUp(target: number, start: boolean, duration = 1600) {
 
 
 const HERO_SLIDES = [
-  { src: RST_MEDIA.heroSlides[0], alt: "Infrastructure critique protégée contre l'incendie" },
-  { src: RST_MEDIA.heroSlides[1], alt: "Salle d'extinction automatique au gaz FM-200" },
-  { src: RST_MEDIA.heroSlides[2], alt: "Station de pompage incendie industrielle" },
-  { src: RST_MEDIA.heroSlides[3], alt: "Technicien RST vérifiant une centrale d'alarme incendie" },
+  { src: RST_MEDIA.heroSlides[0], alt: "Équipe et locaux REA Système Technology à Yaoundé" },
+  { src: RST_MEDIA.heroSlides[1], alt: "Technicien RST intervenant sur un dispositif de sécurité incendie" },
+  { src: RST_MEDIA.heroSlides[2], alt: "Installation d'extinction automatique au gaz FM-200" },
+  { src: RST_MEDIA.heroSlides[3], alt: "Station de pompage d'un réseau incendie" },
 ];
 
 function Hero() {

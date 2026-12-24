@@ -8,8 +8,9 @@ export function Footer() {
       <div className="container-wide grid gap-12 lg:grid-cols-4">
         <div className="lg:col-span-1">
           <div className="flex items-center group">
-            <div className="bg-white p-2.5 rounded-xl inline-flex shadow-sm">
-              <img src="/images/logo.jpg" alt="RST Logo" className="h-16 w-auto object-contain" />
+            <div className="flex items-center gap-3">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-red font-display text-base font-black text-white shadow-red">RST</span>
+              <span className="text-sm font-bold leading-tight text-white">REA Système<br />Technology</span>
             </div>
           </div>
           <p className="mt-5 text-sm text-white/70 leading-relaxed">

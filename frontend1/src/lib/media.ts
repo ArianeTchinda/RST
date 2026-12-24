@@ -1,17 +1,4 @@
-/**
- * Centralised media imports from `src/RST_images` and `src/assets`.
- *
- * NOTE: When `src/RST_images` is later renamed to `src/assets`,
- * simply replace `@/RST_images/` with `@/assets/` in this file.
- */
-
-// ── Studio / High-res technical visuals (src/assets) ────────────────────────
-import heroDarkServer from "@/assets/hero-fire-safety.jpg";
-import serviceDetection from "@/assets/service-detection.jpg";
-import serviceSprinkler from "@/assets/service-sprinkler.jpg";
-import serviceElectric from "@/assets/service-electric.jpg";
-import serviceIntrusion from "@/assets/service-intrusion.jpg";
-import techAlarmPanel from "@/assets/about-team.jpg";
+/** Imports centralisés des photos réelles RST, toutes stockées dans `src/RST_images`. */
 
 // ── Extinction automatique & Gaz (Extinction_auto_FM20) ─────────────────────
 import fm200Room from "@/RST_images/Extinction_auto_FM20/WhatsApp Image 2026-12-17 at 03.54.43.jpeg";
@@ -61,16 +48,16 @@ import sypesicLogo from "@/RST_images/Decor_Equipe/WhatsApp Image 2026-12-17 at 
 
 export const RST_MEDIA = {
   // Heroes & Brand
-  heroMain: heroDarkServer,
-  heroSlides: [heroDarkServer, fm200Room, firePumpRoom, techAlarmPanel],
+  heroMain: teamFacade,
+  heroSlides: [teamFacade, firePanelTech, fm200Room, hydrauliquePumpStation4x3],
   teamShowroom,
   teamFacade,
-  techAlarmPanel,
+  techAlarmPanel: firePanelTech,
   sypesicLogo,
 
-  // Sécurité Incendie & Extinction (exact match & landscape 4:3)
-  serviceDetection,
-  serviceSprinkler,
+  // Sécurité Incendie & Extinction — photos d'interventions et équipements RST
+  serviceDetection: firePanelTech,
+  serviceSprinkler: fm200Cylinders,
   firePanelTech,
   fm200Room,
   fm200Cylinders,
@@ -91,12 +78,12 @@ export const RST_MEDIA = {
   accessBiometric: accessBiometric4x3,
   accessDoorLock,
   accessInstall: accessInstall4x3,
-  serviceIntrusion,
+  serviceIntrusion: intrusionInstall,
   intrusionInstall,
   intrusionWallTech,
 
   // Électricité & Cuves
-  serviceElectric,
+  serviceElectric: hydrauliqueElectricalBox4x3,
   cuvesBlueTank,
   cuvesTeam: cuvesTeam4x3,
   cuvesCleaning,

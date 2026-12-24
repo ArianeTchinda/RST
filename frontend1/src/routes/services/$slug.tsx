@@ -48,6 +48,7 @@ function ServiceDetailPage() {
         title={service.titre}
         description={service.longDesc}
         image={service.image}
+        imagePosition={service.imagePosition}
         icon={Icon}
         breadcrumbs={[
           { label: "Services", path: "/services" },
